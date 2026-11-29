@@ -114,6 +114,7 @@ A walk through the pages on the running arm: arm and joints, 3D view, gravity co
 | [infrabot-firmware](https://github.com/YaolinDong/infrabot-firmware) | STM32H743 firmware: 1 kHz joint control, gravity compensation, impedance and admittance, touchscreen UI, signed A/B updates. | Available | 0.2.0 | Apache-2.0 |
 | [infrabot-sdk](https://github.com/YaolinDong/infrabot-sdk) | Linux C++17 and Python SDK over Ethernet, Qt control GUI and firmware update tools. | Available | 0.2.1 | Apache-2.0 |
 | [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy ros2_control driver for J1–J7 with a 1 kHz controller manager, joint trajectory controller and mock hardware. | Available | 0.1.3 | Apache-2.0 |
+| [infrabot-sim](https://github.com/YaolinDong/infrabot-sim) | Isaac Sim integration for the H7C arm using the description model and ROS 2 controllers. | Available | 0.1.0 | Apache-2.0 |
 | `lerobot-robot-infrabot` | LeRobot robot plugin for teleoperation, recording and policy deployment. | Planned | — | — |
 <!-- repos:end -->
 
