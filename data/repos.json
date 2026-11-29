@@ -59,7 +59,7 @@
     },
     {
       "name": "infrabot-sim",
-      "status": "available",
+      "status": "preparing",
       "version": "0.1.0",
       "license": "Apache-2.0",
       "en": "Isaac Sim integration for the H7C arm using the description model and ROS 2 controllers.",
