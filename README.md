@@ -15,7 +15,7 @@ English · [简体中文](README.zh-CN.md)
 | 7 + optional gripper | Damiao DM8009P · DM4340P · DM4310 | 4.63 kg | 1 kHz on the MCU | CAN FD, 1 / 5 Mbit/s | Ethernet UDP |
 
 > [!NOTE]
-> InfraBot is maintained by one person and is in its first public release. The robot description, arm mechanical CAD, controller board and its enclosure, firmware, SDK and ROS 2 driver are all published. Signed firmware packages are attached to the firmware releases, and the SDK flash tools can download them. Reach, payload and repeatability have not been measured and are therefore not listed.
+> InfraBot is maintained by one person and is in its first public release. The robot description, arm mechanical CAD, controller board and its enclosure, firmware, SDK, ROS 2 driver and Isaac Sim integration are all published. Signed firmware packages are attached to the firmware releases, and the SDK flash tools can download them. Reach, payload and repeatability have not been measured and are therefore not listed.
 
 ## Highlights
 
@@ -108,13 +108,13 @@ A walk through the pages on the running arm: arm and joints, 3D view, gravity co
 | Repository | Contents | Status | Version | License |
 |---|---|---|---|---|
 | [infrabot-hardware](https://github.com/YaolinDong/infrabot-hardware) | H7C arm mechanical CAD: assembly STEP with the joint motors, STEP files for the 43 machined parts, and a BOM with part previews. | Available | 0.1.0 | CERN-OHL-S-2.0 · MIT · CC-BY-4.0 |
-| [infrabot-description](https://github.com/YaolinDong/infrabot-description) | H7C URDF, meshes and identified inertia and friction. ROS 2 Jazzy package. | Available | 0.1.0 | Apache-2.0 |
+| [infrabot-description](https://github.com/YaolinDong/infrabot-description) | H7C URDF, meshes and identified inertia and friction. ROS 2 Jazzy package. | Available | 0.1.1 | Apache-2.0 |
 | [infrabot-pcb-4p3-enclosure](https://github.com/YaolinDong/infrabot-pcb-4p3-enclosure) | 3D-printable enclosures for the 4.3-inch controller: Simple S8 with two shells and Deluxe C3 with keycaps and light pipes. STL and STEP. | Available | S8 · C3 | CERN-OHL-P-2.0 · MIT · CC-BY-4.0 |
 | [infrabot-pcb-4p3](https://github.com/YaolinDong/infrabot-pcb-4p3) | Four-layer carrier board for the STM32H743 core module and 4.3-inch panel: EasyEDA project, schematics, Gerbers, BOM and CPL. | Available | R8 | CERN-OHL-P-2.0 · MIT · CC-BY-4.0 |
 | [infrabot-firmware](https://github.com/YaolinDong/infrabot-firmware) | STM32H743 firmware: 1 kHz joint control, gravity compensation, impedance and admittance, touchscreen UI, signed A/B updates. | Available | 0.2.0 | Apache-2.0 |
 | [infrabot-sdk](https://github.com/YaolinDong/infrabot-sdk) | Linux C++17 and Python SDK over Ethernet, Qt control GUI and firmware update tools. | Available | 0.2.1 | Apache-2.0 |
-| [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy ros2_control driver for J1–J7 with a 1 kHz controller manager, joint trajectory controller and mock hardware. | Available | 0.1.3 | Apache-2.0 |
-| `infrabot-sim` | Isaac Sim integration for the H7C arm using the description model and ROS 2 controllers. | Preparing | 0.1.0 | Apache-2.0 |
+| [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy driver for J1–J7 with a 1 kHz controller manager, joint trajectory control, mock hardware, MoveIt 2 planning and Gazebo Harmonic simulation. | Available | 0.2.0 | Apache-2.0 |
+| [infrabot-sim](https://github.com/YaolinDong/infrabot-sim) | Isaac Sim integration for the H7C arm using the description model and ROS 2 controllers. | Available | 0.1.0 | Apache-2.0 |
 | `lerobot-robot-infrabot` | LeRobot robot plugin for teleoperation, recording and policy deployment. | Planned | — | — |
 <!-- repos:end -->
 

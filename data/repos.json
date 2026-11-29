@@ -12,7 +12,7 @@
     {
       "name": "infrabot-description",
       "status": "available",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "license": "Apache-2.0",
       "en": "H7C URDF, meshes and identified inertia and friction. ROS 2 Jazzy package.",
       "zh": "H7C 的 URDF、网格和辨识得到的惯量与摩擦参数，ROS 2 Jazzy 功能包。"
@@ -52,14 +52,14 @@
     {
       "name": "infrabot-ros2",
       "status": "available",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "license": "Apache-2.0",
-      "en": "ROS 2 Jazzy ros2_control driver for J1–J7 with a 1 kHz controller manager, joint trajectory controller and mock hardware.",
-      "zh": "ROS 2 Jazzy 的 ros2_control 驱动，控制 J1–J7：1 kHz 控制循环、关节轨迹控制器和 mock 硬件。"
+      "en": "ROS 2 Jazzy driver for J1–J7 with a 1 kHz controller manager, joint trajectory control, mock hardware, MoveIt 2 planning and Gazebo Harmonic simulation.",
+      "zh": "ROS 2 Jazzy 七轴驱动，提供 1 kHz 控制器管理器、关节轨迹控制、mock 硬件、MoveIt 2 规划和 Gazebo Harmonic 仿真。"
     },
     {
       "name": "infrabot-sim",
-      "status": "preparing",
+      "status": "available",
       "version": "0.1.0",
       "license": "Apache-2.0",
       "en": "Isaac Sim integration for the H7C arm using the description model and ROS 2 controllers.",

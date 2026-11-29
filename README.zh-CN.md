@@ -15,7 +15,7 @@
 | 7 轴 + 可选夹爪 | 达妙 DM8009P · DM4340P · DM4310 | 4.63 kg | MCU 上 1 kHz | CAN FD，1 / 5 Mbit/s | 以太网 UDP |
 
 > [!NOTE]
-> InfraBot 目前由一个人维护，这是第一次公开发布。机器人描述包、机械臂机械图纸、控制底板及其外壳、固件、SDK 和 ROS 2 驱动都已经公开。签名的固件包附在固件仓库的 Release 中，SDK 的烧录工具可以直接下载。工作半径、负载和重复定位精度还没有实测，所以这里没有列出。
+> InfraBot 目前由一个人维护，这是第一次公开发布。机器人描述包、机械臂机械图纸、控制底板及其外壳、固件、SDK、ROS 2 驱动和 Isaac Sim 仿真仓库都已经公开。签名的固件包附在固件仓库的 Release 中，SDK 的烧录工具可以直接下载。工作半径、负载和重复定位精度还没有实测，所以这里没有列出。
 
 ## 特点
 
@@ -108,13 +108,13 @@
 | 仓库 | 内容 | 状态 | 版本 | 许可证 |
 |---|---|---|---|---|
 | [infrabot-hardware](https://github.com/YaolinDong/infrabot-hardware) | H7C 机械臂的机械图纸：含关节电机的整机 STEP、43 种机加工零件的 STEP，以及带零件预览的物料清单。 | 已发布 | 0.1.0 | CERN-OHL-S-2.0 · MIT · CC-BY-4.0 |
-| [infrabot-description](https://github.com/YaolinDong/infrabot-description) | H7C 的 URDF、网格和辨识得到的惯量与摩擦参数，ROS 2 Jazzy 功能包。 | 已发布 | 0.1.0 | Apache-2.0 |
+| [infrabot-description](https://github.com/YaolinDong/infrabot-description) | H7C 的 URDF、网格和辨识得到的惯量与摩擦参数，ROS 2 Jazzy 功能包。 | 已发布 | 0.1.1 | Apache-2.0 |
 | [infrabot-pcb-4p3-enclosure](https://github.com/YaolinDong/infrabot-pcb-4p3-enclosure) | 4.3 寸控制器的 3D 打印外壳：简单版 S8 为上下壳两件，精装版 C3 带键帽和导光柱。提供 STL 和 STEP。 | 已发布 | S8 · C3 | CERN-OHL-P-2.0 · MIT · CC-BY-4.0 |
 | [infrabot-pcb-4p3](https://github.com/YaolinDong/infrabot-pcb-4p3) | STM32H743 核心板和 4.3 寸屏的四层底板：嘉立创 EDA 工程、原理图、Gerber、BOM 和坐标文件。 | 已发布 | R8 | CERN-OHL-P-2.0 · MIT · CC-BY-4.0 |
 | [infrabot-firmware](https://github.com/YaolinDong/infrabot-firmware) | STM32H743 固件：1 kHz 关节控制、重力补偿、阻抗与导纳、触摸屏界面、签名 A/B 升级。 | 已发布 | 0.2.0 | Apache-2.0 |
 | [infrabot-sdk](https://github.com/YaolinDong/infrabot-sdk) | 基于以太网的 Linux C++17 / Python SDK、Qt 控制界面和固件升级工具。 | 已发布 | 0.2.1 | Apache-2.0 |
-| [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy 的 ros2_control 驱动，控制 J1–J7：1 kHz 控制循环、关节轨迹控制器和 mock 硬件。 | 已发布 | 0.1.3 | Apache-2.0 |
-| `infrabot-sim` | H7C 机械臂的 Isaac Sim 仿真，复用描述包模型和 ROS 2 控制器配置。 | 整理中 | 0.1.0 | Apache-2.0 |
+| [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy 七轴驱动，提供 1 kHz 控制器管理器、关节轨迹控制、mock 硬件、MoveIt 2 规划和 Gazebo Harmonic 仿真。 | 已发布 | 0.2.0 | Apache-2.0 |
+| [infrabot-sim](https://github.com/YaolinDong/infrabot-sim) | H7C 机械臂的 Isaac Sim 仿真，复用描述包模型和 ROS 2 控制器配置。 | 已发布 | 0.1.0 | Apache-2.0 |
 | `lerobot-robot-infrabot` | LeRobot 机器人插件，用于遥操作、数据采集和策略部署。 | 计划中 | — | — |
 <!-- repos:end -->
 
