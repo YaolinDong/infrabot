@@ -36,18 +36,18 @@
     {
       "name": "infrabot-firmware",
       "status": "available",
-      "version": "0.2.0",
+      "version": "0.3.1",
       "license": "Apache-2.0",
-      "en": "STM32H743 firmware: 1 kHz joint control, gravity compensation, impedance and admittance, touchscreen UI, signed A/B updates.",
-      "zh": "STM32H743 固件：1 kHz 关节控制、重力补偿、阻抗与导纳、触摸屏界面、签名 A/B 升级。"
+      "en": "STM32H743 firmware with 1 kHz joint control, gravity compensation, impedance and admittance, touchscreen tool calibration, TCP checks and signed A/B updates.",
+      "zh": "STM32H743 固件，支持 1 kHz 关节控制、重力补偿、阻抗与导纳、触摸屏工具标定、TCP 校验和签名 A/B 升级。"
     },
     {
       "name": "infrabot-sdk",
       "status": "available",
-      "version": "0.2.1",
+      "version": "0.2.3",
       "license": "Apache-2.0",
-      "en": "Linux C++17 and Python SDK over Ethernet, Qt control GUI and firmware update tools.",
-      "zh": "基于以太网的 Linux C++17 / Python SDK、Qt 控制界面和固件升级工具。"
+      "en": "Linux C++17 and Python SDK for Ethernet control, tool management, a Qt control GUI and firmware updates. Python wheels on PyPI.",
+      "zh": "基于以太网的 Linux C++17 和 Python SDK，提供工具管理、Qt 控制界面和固件升级工具。可从 PyPI 安装 Python 包。"
     },
     {
       "name": "infrabot-ros2",

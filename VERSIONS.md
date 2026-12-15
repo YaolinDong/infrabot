@@ -4,7 +4,31 @@ English · [简体中文](#版本兼容)
 
 InfraBot releases are versioned per repository. This page lists which versions work together. The controller and the SDK share one wire protocol. The firmware repository owns the canonical `protocol.h`, and the SDK carries a byte-identical copy that its tests compare.
 
+## Recommended H7C versions
+
+[Firmware 0.3.1](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1) and [SDK 0.2.3](https://github.com/YaolinDong/infrabot-sdk/releases/tag/v0.2.3) use **protocol 1.2**. Install the [Python package](https://pypi.org/project/infrabot-sdk/0.2.3/) or use the C++ release for your platform.
+
+| Firmware | SDK | PC Cartesian modes |
+|---|---|---|
+| 0.3.1 | 0.2.3 or 0.2.2 | The SDK reads the active tool center point (TCP). The controller checks the transform at RT and NRT mode entry. |
+| 0.3.1 | Older clients without the tool check | The controller accepts Cartesian entry only when the TCP coincides with the flange in both position and orientation. |
+| 0.3.0 | 0.2.3 or 0.2.2 | The SDK refuses Cartesian entry because this firmware cannot report its active TCP. |
+
+Identify the payload and calibrate the TCP on the controller. Use the [SDK tool guide](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.md) to read, edit and switch saved profiles. After a successful mode switch, use `cartesian_hold()` for the initial target.
+
+> [!WARNING]
+> Avoid PC Cartesian control with firmware 0.3.0 and SDK 0.2.1. The SDK computes the initial target at the flange. If the configured TCP has a translation or rotation, entering the mode can cause unintended motion. Update both components before using a custom TCP.
+
+## Offline verification
+
+| Date | Firmware | SDK | Protocol | Description | Checks |
+|---|---|---|---|---|---|
+| 2026-12-16 | 0.3.1 | 0.2.3 | 1.2 | 0.1.1 | Signed IFW verification and 19 host tests, including protocol, tool library and TCP checks |
+| — | [0.3.0](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.0) | 0.2.1 | 1.1 | 0.1.1 | Signed IFW verification and 12 host tests |
+
 ## Tested versions
+
+The following combinations were tested on an H7C arm.
 
 | Date | Arm | Firmware | SDK | ROS 2 | Protocol | Description | Controller |
 |---|---|---|---|---|---|---|---|
@@ -26,15 +50,39 @@ ROS 2 is the [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) driver
 
 ## Robot model
 
-The firmware's gravity model and the [robot description](https://github.com/YaolinDong/infrabot-description) use the same H7C bare-arm parameters: masses, centres of mass, inertia, joint origins and limits. The gripper and any tool are not part of the model. Joint friction is identified separately.
+The firmware and the [robot description](https://github.com/YaolinDong/infrabot-description) share the H7C bare-arm model. Joint friction is identified separately. Since firmware 0.3.0, gravity compensation includes the applied tool's mass and center of mass, and kinematics use its TCP. Changing the applied profile leaves the URDF unchanged. Refresh any tool snapshot held by a client.
 
 ---
 
 ## 版本兼容
 
-InfraBot 每个仓库各自发布版本，这里列出哪些版本可以一起使用。控制器和 SDK 使用同一套通信协议：权威的 `protocol.h` 在固件仓库，SDK 里有一份逐字节相同的副本，SDK 的测试会比对两者。
+InfraBot 的各个仓库独立发布版本。控制器和 SDK 共用一套通信协议。固件仓库维护 `protocol.h`，SDK 测试会逐字节比对随附的副本。
+
+### H7C 推荐版本
+
+[固件 0.3.1](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1) 与 [SDK 0.2.3](https://github.com/YaolinDong/infrabot-sdk/releases/tag/v0.2.3) 使用**协议 1.2**。可通过 [PyPI](https://pypi.org/project/infrabot-sdk/0.2.3/) 安装 Python 包，或下载对应平台的 C++ 发布包。
+
+| 固件 | SDK | PC 笛卡尔模式 |
+|---|---|---|
+| 0.3.1 | 0.2.3 或 0.2.2 | SDK 读取生效的工具中心点（TCP）。进入 RT 和 NRT 模式时，控制器校验工具坐标变换。 |
+| 0.3.1 | 不支持工具校验的旧客户端 | 仅当 TCP 与法兰的位置和方向完全一致时，控制器才允许进入笛卡尔模式。 |
+| 0.3.0 | 0.2.3 或 0.2.2 | 固件无法报告生效的 TCP，SDK 会拒绝进入笛卡尔模式。 |
+
+在控制板上完成负载辨识和 TCP 标定，再按 [SDK 工具管理指南](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.zh-CN.md)读取、编辑和切换已保存的档案。成功切换到笛卡尔模式后，用 `cartesian_hold()` 获取初始目标。
+
+> [!WARNING]
+> 请避免用固件 0.3.0 和 SDK 0.2.1 的组合进行 PC 笛卡尔控制。该版 SDK 按法兰计算初始目标。如果 TCP 有平移或旋转偏移，进入模式时可能发生意外运动。使用自定义 TCP 前请同时升级固件和 SDK。
+
+### 离线验证
+
+| 日期 | 固件 | SDK | 协议 | 描述包 | 检查范围 |
+|---|---|---|---|---|---|
+| 2026-12-16 | 0.3.1 | 0.2.3 | 1.2 | 0.1.1 | 签名固件包验签和 19 项主机测试，覆盖协议、工具库、TCP 等 |
+| — | [0.3.0](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.0) | 0.2.1 | 1.1 | 0.1.1 | 签名固件包验签和 12 项主机测试 |
 
 ### 测试过的版本组合
+
+以下组合在 H7C 实机上测试过。
 
 | 日期 | 机械臂 | 固件 | SDK | ROS 2 | 协议 | 描述包 | 控制器 |
 |---|---|---|---|---|---|---|---|
@@ -56,4 +104,4 @@ ROS 2 列是该组合在机械臂上实际运行过的 [infrabot-ros2](https://g
 
 ### 机器人模型
 
-固件的重力模型和[机器人描述包](https://github.com/YaolinDong/infrabot-description)使用同一套 H7C 裸臂参数：质量、质心、惯量、关节原点和限位。夹爪和工具不在模型里。关节摩擦参数单独辨识。
+固件和[机器人描述包](https://github.com/YaolinDong/infrabot-description)共用 H7C 裸臂模型，关节摩擦参数单独辨识。从固件 0.3.0 起，板端重力补偿会计入生效工具的质量和质心，运动学会使用该工具的 TCP。在控制板上切换工具不会修改 URDF。如果客户端缓存了工具快照，切换后请重新读取。

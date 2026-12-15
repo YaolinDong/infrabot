@@ -34,14 +34,18 @@ Execution (after enabling, from IDLE)
 ## Rules
 
 - RT and NRT modes switch through IDLE. Changing the motor profile requires disabling all drives.
-- Enabling only enters an IDLE hold. The firmware never moves to zero, starts a stream or submits a move on its own.
+- Enabling enters IDLE hold. Enabling alone starts no motion. [Automatic payload identification](touchscreen.md) is a separate operation that returns to joint zero on completion.
 - The firmware refuses to start a local mode when the arm is not enabled, the zero position is not set, feedback is stale, the motor profile is wrong or a drive is too hot.
 - If a required stream stops for 100 ms, the controller brakes to an enabled hold. RESUME re-enters the interrupted mode from the held position when the stop allows it.
 
+## PC Cartesian modes and tools
+
+With the [recommended versions](../compatibility.md), the SDK reads the applied tool before entering RT or NRT Cartesian mode. The controller checks the TCP transform at the switch. If it changed in the meantime, the controller rejects the switch. Check the mounted tool and the applied profile again. After a successful switch, get the initial target from `cartesian_hold()`. See the [SDK guide](../software/sdk.md).
+
 ## Local compliance
 
-- **Gravity compensation** uses the H7C bare-arm model with identified masses, centres of mass and joint offsets. FREE lets the arm be guided by hand with joint damping. LOCK holds the pose with a stiffness that you can adjust.
+- **Gravity compensation** combines the identified H7C bare-arm model with the applied tool’s mass and center of mass. FREE allows hand-guiding with joint damping. LOCK holds the pose with adjustable stiffness.
 - **Impedance** holds a fixed equilibrium with a spring and damper in joint space or at the tool, on top of the gravity feedforward. It uses the drive's MIT torque interface; it does not measure contact force.
 - **Admittance** moves a virtual mass in response to estimated external torque, in joint space or at the tool.
 
-The handover into and out of each local mode ramps gains and torques so that the load is never dropped. STOP returns to the hold gains over 0.5 s.
+The controller ramps gains and torques when entering or leaving local modes. STOP returns to the hold gains over 0.5 s. Check the payload and support the arm before switching.

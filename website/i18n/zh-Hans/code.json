@@ -57,13 +57,13 @@
     "message": "编程控制"
   },
   "home.path.sdk.text": {
-    "message": "用 C++ 或 Python 连接，读取状态、发送指令流。"
+    "message": "先离线试用 Python SDK，再用 C++ 或 Python 查询生效工具和关节状态。"
   },
   "home.screens": {
     "message": "控制器触摸屏"
   },
   "home.screens.text": {
-    "message": "触摸屏不需要 PC 就能使用：使能驱动器、切换模式、调节柔顺参数，并且每一页都能停止机械臂。界面支持英文和简体中文。"
+    "message": "不用连接电脑，就能在触摸屏上使能驱动、切换模式、调节柔顺参数和标定工具。每页都有 STOP 按钮。4.3 寸屏支持英文和简体中文。"
   },
   "home.screens.all": {
     "message": "查看触摸屏的全部页面"

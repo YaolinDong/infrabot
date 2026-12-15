@@ -14,7 +14,17 @@ Flash 里有一个常驻 Loader 和 A、B 两个应用槽。发布包（`.ifw`�
 
 用 CMSIS-DAP 调试器走 SWD 是独立的升级方式，使用同一个签名包，不需要网线和触摸屏。新板或空板需要先用 SWD 烧一次出厂镜像。
 
-升级前先支撑好机械臂、失能驱动器、断开电机动力电，控制器保持供电。
+**开始写入前**，请可靠支撑机械臂和末端负载，失能全部驱动，物理断开电机动力电源。保持控制板供电。
+
+## 安装[固件 0.3.1](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1)
+
+进入 [SDK 0.2.3 源码根目录](https://github.com/YaolinDong/infrabot-sdk/tree/v0.2.3)。`flash-net` 和 `flash-swd` 随 SDK 源码及[独立升级工具包](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/update-kit.zh-CN.md)提供。以下命令通过网络下载签名包并在本机验签，不连接控制板。
+
+```sh
+./flash-net --prepare --download v0.3.1
+```
+
+已安装配套 v2 A/B 引导程序的控制板，可按 [SDK 中文固件升级指南](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/firmware-update.zh-CN.md)完成安装。重启后用 `./flash-net --probe` 核对已确认的槽位和镜像标识，在设置页核对版本。详见[触摸屏标定](touchscreen.md)和 [SDK 工具管理](../software/sdk.md)。
 
 ## 发布者密钥
 

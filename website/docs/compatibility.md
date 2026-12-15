@@ -5,7 +5,30 @@ title: Compatibility
 
 # Versions and compatibility
 
-Each repository is versioned on its own. The table lists versions tested together, by the date they were tested.
+## Recommended H7C versions
+
+[Firmware 0.3.1](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1) and [SDK 0.2.3](https://github.com/YaolinDong/infrabot-sdk/releases/tag/v0.2.3) use **protocol 1.2**. Install the [Python package](https://pypi.org/project/infrabot-sdk/0.2.3/) or use the C++ release for your platform.
+
+| Firmware | SDK | PC Cartesian modes |
+|---|---|---|
+| 0.3.1 | 0.2.3 or 0.2.2 | The SDK reads the active tool center point (TCP). The controller checks the transform at RT and NRT mode entry. |
+| 0.3.1 | Older clients without the tool check | The controller accepts Cartesian entry only when the TCP coincides with the flange in both position and orientation. |
+| 0.3.0 | 0.2.3 or 0.2.2 | The SDK refuses Cartesian entry because this firmware cannot report its active TCP. |
+
+Identify the payload and calibrate the TCP on the controller. Use the [SDK tool guide](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.md) to read, edit and switch saved profiles. After a successful mode switch, use `cartesian_hold()` for the initial target.
+
+:::warning Cartesian tool frames
+Avoid PC Cartesian control with firmware 0.3.0 and SDK 0.2.1. The SDK computes the initial target at the flange. If the configured TCP has a translation or rotation, entering the mode can cause unintended motion. Update both components before using a custom TCP.
+:::
+
+## Offline verification
+
+| Date | Firmware | SDK | Protocol | Description | Checks |
+|---|---|---|---|---|---|
+| 2026-12-16 | 0.3.1 | 0.2.3 | 1.2 | 0.1.1 | Signed IFW verification and 19 host tests, including protocol, tool library and TCP checks |
+| — | [0.3.0](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.0) | 0.2.1 | 1.1 | 0.1.1 | Signed IFW verification and 12 host tests |
+
+## Hardware tests
 
 | Date | Arm | Firmware | SDK | ROS 2 | Protocol | Description | Controller |
 |---|---|---|---|---|---|---|---|
@@ -29,4 +52,4 @@ The firmware repository owns the canonical `protocol.h`. The SDK carries a byte-
 
 ## Robot model
 
-The firmware's gravity model and the robot description use the same H7C bare-arm parameters: masses, centres of mass, inertia, joint origins and limits. The gripper and any tool are not modelled.
+The firmware and robot description share the H7C bare-arm model. Since firmware 0.3.0, gravity compensation includes the [active tool](firmware/touchscreen.md) and kinematics use its TCP. Switching tools leaves the URDF unchanged. Refresh any tool snapshot held by a client.

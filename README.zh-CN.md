@@ -4,7 +4,7 @@
 
 **开源七轴机械臂：达妙 CAN FD 关节电机，STM32H743 控制器。** 1 kHz 关节控制环直接在机械臂控制器上运行，重力补偿、阻抗和导纳控制也在控制器上完成。PC 通过以太网，用 C++ 或 Python SDK 控制机械臂。
 
-[**文档**](https://yaolindong.github.io/infrabot/zh-Hans/) · [演示视频](https://yaolindong.github.io/infrabot/zh-Hans/docs/demos) · [从这里开始](#从这里开始) · [仓库列表](#仓库列表) · [版本兼容](VERSIONS.md) · [安全说明](SAFETY.md)
+[**文档**](https://yaolindong.github.io/infrabot/zh-Hans/) · [演示视频](https://yaolindong.github.io/infrabot/zh-Hans/docs/demos) · [从这里开始](#从这里开始) · [仓库列表](#仓库列表) · [版本兼容](VERSIONS.md#版本兼容) · [安全说明](SAFETY.md)
 
 <p align="center">
   <img src="website/static/img/h7c-photo.jpg" width="480" alt="InfraBot H7C 七轴机械臂实物">
@@ -15,13 +15,14 @@
 | 7 轴 + 可选夹爪 | 达妙 DM8009P · DM4340P · DM4310 | 4.63 kg | MCU 上 1 kHz | CAN FD，1 / 5 Mbit/s | 以太网 UDP |
 
 > [!NOTE]
-> InfraBot 目前由一个人维护，这是第一次公开发布。机器人描述包、机械臂机械图纸、控制底板及其外壳、固件、SDK、ROS 2 驱动和 Isaac Sim 仿真仓库都已经公开。签名的固件包附在固件仓库的 Release 中，SDK 的烧录工具可以直接下载。工作半径、负载和重复定位精度还没有实测，所以这里没有列出。
+> InfraBot 目前由一个人维护。机器人描述包、机械臂机械图纸、控制底板及其外壳、固件、SDK、ROS 2 驱动和 Isaac Sim 仿真仓库均已公开。工作半径、额定负载和重复定位精度尚未实测。
 
 ## 特点
 
 - **控制环运行在控制器上。** STM32H743 负责 1 kHz 关节控制、逆运动学、重力补偿，以及关节和笛卡尔两种阻抗与导纳控制。进入重力补偿、阻抗或导纳模式后，不需要 PC 持续发指令。
 - **实时和规划两种运动方式。** PC 可以 1 kHz 发送关节或笛卡尔目标，也可以提交 `movej`、`movep` 目标，由控制器插值执行。
 - **中英文触摸屏。** 4.3 寸屏显示电机状态、网络设置、柔顺控制参数和机械臂三维视图，每一页都有 STOP 按钮；5 寸屏使用英文界面。
+- **工具管理与 TCP。** [固件 0.3.1](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1) 可保存最多 8 个命名工具。在触摸屏上辨识质量和质心、标定工具中心点（TCP）和方向，用 [SDK 0.2.3](https://github.com/YaolinDong/infrabot-sdk/releases/tag/v0.2.3) 读取、编辑和切换档案。进入 PC 笛卡尔模式时，控制器会校验 TCP。
 - **签名 A/B 固件升级。** 通过以太网升级，需要在触摸屏上确认；试启动失败会回到原来的固件，也支持 SWD 恢复。
 - **开放的硬件和模型。** 机械臂提供整机 STEP、全部机加工零件的 STEP 和物料清单；控制底板提供可编辑的嘉立创 EDA 工程和 Gerber，外壳提供可直接打印的 STL 和 STEP，URDF 带有辨识得到的惯量和摩擦参数。
 - **有监控的停止。** 指令断流、反馈过期、驱动器故障时，机械臂会受控停止，保持使能。仍然必须另外接一个独立接线的硬件急停。使用前请先读[安全说明](SAFETY.md)。
@@ -43,7 +44,7 @@
 
 ### 屏幕 3D 视图
 
-触摸屏上的 3D 视图由控制器根据实测关节角绘制，同时显示末端位置。用手移动机械臂时，画面跟着同步运动。
+控制器根据实测关节角绘制机械臂。选择工具后可预览 TCP 坐标轴和质心，当前生效的工具保持不变。
 
 <table align="center">
   <tr>
@@ -85,10 +86,24 @@
     <td align="center"><img src="website/static/img/lcd/zh/language.png" width="240" alt="显示语言"><br><sub>显示语言</sub></td>
     <td align="center"><img src="website/static/img/lcd/zh/motors.png" width="240" alt="电机参数"><br><sub>电机参数</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="website/static/img/lcd/zh/tool-profile.png" width="240" alt="工具档案"><br><sub>工具档案</sub></td>
+    <td align="center"><img src="website/static/img/lcd/zh/payload-id.png" width="240" alt="负载辨识"><br><sub>负载辨识</sub></td>
+    <td align="center"><img src="website/static/img/lcd/zh/tcp-calibration.png" width="240" alt="四点 TCP 标定"><br><sub>TCP 标定</sub></td>
+  </tr>
 </table>
-<p align="center"><sub>4.3 寸屏的全部页面，也可以切换为英文。每一页右上角都有停止按钮。截图由固件的主机测试生成，运行的是控制器上的界面代码，关节数据为模拟数据。点击图片查看原尺寸。</sub></p>
+<p align="center"><sub>4.3 寸屏的部分页面，也可切换为英文。截图由固件界面代码使用模拟关节和工具数据生成。点击图片查看原尺寸。</sub></p>
 
 ## 从这里开始
+
+没有机械臂也可以试用 [Python SDK](https://pypi.org/project/infrabot-sdk/0.2.3/)。在 Linux x86_64（glibc 2.34 或更高版本）上激活 CPython 3.10～3.13 虚拟环境，运行以下命令。
+
+```bash
+python -m pip install --upgrade infrabot-sdk==0.2.3
+python -c "from infrabot import Robot; print([round(x * 1000, 3) for x in Robot.forward([0.0] * 7)[:3]])"
+```
+
+预期输出为 `[53.0, 0.253, 220.675]`，表示七轴零位时的法兰位置，单位为 mm。计算过程不连接控制板。连接后只读查询生效工具的方法见 [SDK 快速上手](https://yaolindong.github.io/infrabot/zh-Hans/docs/software/sdk)。
 
 | 我想要…… | 去这里 |
 |---|---|
@@ -97,9 +112,11 @@
 | 制作控制底板 | [infrabot-pcb-4p3](https://github.com/YaolinDong/infrabot-pcb-4p3) · [装配指南](https://github.com/YaolinDong/infrabot-pcb-4p3/blob/main/docs/assembly.md) |
 | 打印控制器外壳 | [infrabot-pcb-4p3-enclosure](https://github.com/YaolinDong/infrabot-pcb-4p3-enclosure) · [S8 装配](https://github.com/YaolinDong/infrabot-pcb-4p3-enclosure/blob/main/simple/README.zh-CN.md) · [C3 装配](https://github.com/YaolinDong/infrabot-pcb-4p3-enclosure/blob/main/deluxe/README.zh-CN.md) |
 | 编译并烧录固件 | [infrabot-firmware](https://github.com/YaolinDong/infrabot-firmware) · [编译](https://github.com/YaolinDong/infrabot-firmware/blob/main/docs/build.md) · [烧录](https://github.com/YaolinDong/infrabot-firmware/blob/main/docs/flashing.md) |
-| 用 C++ 或 Python 控制机械臂 | [infrabot-sdk](https://github.com/YaolinDong/infrabot-sdk) · [API](https://yaolindong.github.io/infrabot-sdk/) · [示例](https://github.com/YaolinDong/infrabot-sdk/tree/main/examples) |
+| 标定或切换工具 | [触摸屏标定](https://yaolindong.github.io/infrabot/zh-Hans/docs/firmware/touchscreen) · [SDK 工具管理](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.zh-CN.md) |
+| 升级已安装 A/B 引导程序的控制板 | [签名固件](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1) · [中文升级指南](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/firmware-update.zh-CN.md) |
+| 用 C++ 或 Python 控制机械臂 | [SDK 中文指南](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/README.zh-CN.md) · [C++ API](https://yaolindong.github.io/infrabot-sdk/zh/0.2.3/cpp/) · [Python API](https://yaolindong.github.io/infrabot-sdk/zh/0.2.3/python/) · [示例说明](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/examples.zh-CN.md) |
 | 用 ROS 2 控制机械臂 | [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) |
-| 查看哪些版本可以一起使用 | [VERSIONS.md](VERSIONS.md) |
+| 查看哪些版本可以一起使用 | [VERSIONS.md](VERSIONS.md#版本兼容) |
 | 安全地操作机械臂 | [SAFETY.md](SAFETY.md) |
 
 ## 仓库列表
@@ -111,8 +128,8 @@
 | [infrabot-description](https://github.com/YaolinDong/infrabot-description) | H7C 的 URDF、网格和辨识得到的惯量与摩擦参数，ROS 2 Jazzy 功能包。 | 已发布 | 0.1.1 | Apache-2.0 |
 | [infrabot-pcb-4p3-enclosure](https://github.com/YaolinDong/infrabot-pcb-4p3-enclosure) | 4.3 寸控制器的 3D 打印外壳：简单版 S8 为上下壳两件，精装版 C3 带键帽和导光柱。提供 STL 和 STEP。 | 已发布 | S8 · C3 | CERN-OHL-P-2.0 · MIT · CC-BY-4.0 |
 | [infrabot-pcb-4p3](https://github.com/YaolinDong/infrabot-pcb-4p3) | STM32H743 核心板和 4.3 寸屏的四层底板：嘉立创 EDA 工程、原理图、Gerber、BOM 和坐标文件。 | 已发布 | R8 | CERN-OHL-P-2.0 · MIT · CC-BY-4.0 |
-| [infrabot-firmware](https://github.com/YaolinDong/infrabot-firmware) | STM32H743 固件：1 kHz 关节控制、重力补偿、阻抗与导纳、触摸屏界面、签名 A/B 升级。 | 已发布 | 0.2.0 | Apache-2.0 |
-| [infrabot-sdk](https://github.com/YaolinDong/infrabot-sdk) | 基于以太网的 Linux C++17 / Python SDK、Qt 控制界面和固件升级工具。 | 已发布 | 0.2.1 | Apache-2.0 |
+| [infrabot-firmware](https://github.com/YaolinDong/infrabot-firmware) | STM32H743 固件，支持 1 kHz 关节控制、重力补偿、阻抗与导纳、触摸屏工具标定、TCP 校验和签名 A/B 升级。 | 已发布 | 0.3.1 | Apache-2.0 |
+| [infrabot-sdk](https://github.com/YaolinDong/infrabot-sdk) | 基于以太网的 Linux C++17 和 Python SDK，提供工具管理、Qt 控制界面和固件升级工具。可从 PyPI 安装 Python 包。 | 已发布 | 0.2.3 | Apache-2.0 |
 | [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy 七轴驱动，提供 1 kHz 控制器管理器、关节轨迹控制、mock 硬件、MoveIt 2 规划和 Gazebo Harmonic 仿真。 | 已发布 | 0.2.0 | Apache-2.0 |
 | [infrabot-sim](https://github.com/YaolinDong/infrabot-sim) | H7C 机械臂的 Isaac Sim 仿真，复用描述包模型和 ROS 2 控制器配置。 | 已发布 | 0.1.0 | Apache-2.0 |
 | `lerobot-robot-infrabot` | LeRobot 机器人插件，用于遥操作、数据采集和策略部署。 | 计划中 | — | — |
@@ -133,7 +150,7 @@ PC：C++ / Python SDK、Qt 界面
 关节电机：J1–J2 DM8009P · J3–J4 DM4340P · J5–J7 DM4310 · J8 夹爪
 ```
 
-所有驱动器只由控制器直接控制。同一时间只有一台 PC 拥有控制权，触摸屏随时可以按 STOP。通信协议带版本号：SDK 连接时先核对控制器的协议主版本，一致后才开始发送指令。哪些版本可以一起使用，见 [VERSIONS.md](VERSIONS.md)。
+所有驱动器只由控制器直接控制。同一时间只有一台 PC 拥有控制权，触摸屏随时可以按 STOP。通信协议带版本号：SDK 连接时先核对控制器的协议主版本，一致后才开始发送指令。哪些版本可以一起使用，见 [VERSIONS.md](VERSIONS.md#版本兼容)。
 
 ## 安全
 

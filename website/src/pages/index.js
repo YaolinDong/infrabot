@@ -105,7 +105,7 @@ export default function Home() {
               <Translate id="home.path.firmware.text">Control modes, stopping behaviour, the touchscreen and signed updates.</Translate>
             </PathCard>
             <PathCard to="/docs/software/sdk" title={translate({id: 'home.path.sdk', message: 'Program the arm'})}>
-              <Translate id="home.path.sdk.text">Connect from C++ or Python, read state and stream commands.</Translate>
+              <Translate id="home.path.sdk.text">Try Python offline. Read the active tool and joint state in C++ or Python.</Translate>
             </PathCard>
           </div>
         </section>
@@ -143,8 +143,8 @@ export default function Home() {
           </Heading>
           <p>
             <Translate id="home.screens.text">
-              The touchscreen works without a PC. It enables the drives, switches modes, tunes compliance and stops the
-              arm from any page. The interface is available in English and Simplified Chinese.
+              Use the touchscreen to enable drives, switch modes, adjust compliance and calibrate tools without a PC.
+              STOP is available on every page. The 4.3-inch panel supports English and Simplified Chinese.
             </Translate>
           </p>
           <div className="screens">

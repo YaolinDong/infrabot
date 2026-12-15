@@ -31,9 +31,10 @@ Reach, payload and repeatability have not been measured yet. Joint limits, frame
 
 - **Host-driven motion.** Real-time joint or Cartesian targets at up to 1 kHz, or `movej` and `movep` goals that the controller interpolates.
 - **Local compliance.** Gravity compensation (free or lock), joint and Cartesian impedance, and joint and Cartesian admittance. These modes run without a PC stream.
+- **Tool setup.** Use the [touchscreen](firmware/touchscreen.md) to identify payload mass and center of mass, calibrate the tool center point (TCP) and orientation, and save up to eight profiles. Read, edit and switch profiles with the [C++ or Python SDK](software/sdk.md).
 - **Supervision.** Command streams, feedback age, drive faults, temperature, speed and joint ranges are monitored. A stop brakes the arm to an enabled hold.
 - **Maintenance.** Signed A/B firmware updates over Ethernet with approval on the touchscreen, an on-board log that the SDK can download, and drive parameter self-checks.
 
 ## Project status
 
-InfraBot is maintained by one person. The [robot description](https://github.com/YaolinDong/infrabot-description), the [arm mechanical CAD](https://github.com/YaolinDong/infrabot-hardware), the [4.3-inch carrier board](https://github.com/YaolinDong/infrabot-pcb-4p3) and its [enclosure](https://github.com/YaolinDong/infrabot-pcb-4p3-enclosure) are published, and so are the [firmware](https://github.com/YaolinDong/infrabot-firmware), the [SDK](https://github.com/YaolinDong/infrabot-sdk) and the [ROS 2 driver](https://github.com/YaolinDong/infrabot-ros2). Signed firmware packages are attached to the firmware releases. A LeRobot plugin is planned. See the [roadmap](roadmap.md).
+One person maintains InfraBot. The [robot description](https://github.com/YaolinDong/infrabot-description), [arm CAD](https://github.com/YaolinDong/infrabot-hardware), [4.3-inch carrier board](https://github.com/YaolinDong/infrabot-pcb-4p3) and [enclosure](https://github.com/YaolinDong/infrabot-pcb-4p3-enclosure) are public. Software releases include [signed firmware](firmware/updates.md), the [C++ and Python SDK](software/sdk.md), the [ROS 2 driver](software/ros2.md) and [Isaac Sim integration](https://github.com/YaolinDong/infrabot-sim). See the [recommended versions](compatibility.md) and [roadmap](roadmap.md).

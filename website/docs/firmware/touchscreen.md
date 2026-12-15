@@ -56,9 +56,21 @@ The controller supports the Fire 4.3-inch 480×272 and 5-inch 800×480 RGB capac
     <img src={require('@site/static/img/lcd/en/motors.png').default} alt="Motor table" />
     <figcaption>Motor table</figcaption>
   </figure>
+  <figure>
+    <img src={require('@site/static/img/lcd/en/tool-profile.png').default} alt="Tool profile" />
+    <figcaption>Tool profile</figcaption>
+  </figure>
+  <figure>
+    <img src={require('@site/static/img/lcd/en/payload-id.png').default} alt="Payload identification" />
+    <figcaption>Payload identification</figcaption>
+  </figure>
+  <figure>
+    <img src={require('@site/static/img/lcd/en/tcp-calibration.png').default} alt="TCP calibration" />
+    <figcaption>TCP calibration</figcaption>
+  </figure>
 </div>
 
-The screenshots come from the firmware host tests, which run the controller's UI code with simulated joint data. The 3D view is drawn by the controller's own renderer.
+The firmware's UI and 3D renderer generated these screenshots with simulated joint and tool data.
 
 ## 4.3-inch layout
 
@@ -68,6 +80,22 @@ The screenshots come from the firmware host tests, which run the controller's UI
 - **Settings** selects English or Simplified Chinese for the whole 4.3-inch interface. The choice is saved to the controller's flash only while all drives are disabled.
 
 The 5-inch panel keeps its English, tab-based layout.
+
+## Tool setup
+
+On [firmware 0.3.1](updates.md), open **Settings → Tools** on the 4.3-inch panel or **SETTINGS** on the 5-inch panel. Check the active name before calibrating. Choose **+ New tool** to create a profile, or open **Tool library** to edit a saved one. The controller stores up to eight named tools alongside the bare flange.
+
+:::caution Automatic motion
+**Start identification** moves the arm through neutral and ten pairs of poses, then back through neutral to joint zero. Check the entire path, including clearance for the tool and cables in the folded pose. The firmware does not check for collisions. STOP cancels the remaining moves, including the return to zero.
+:::
+
+- **Payload ID.** Keep the same tool mounted and the gripper opening fixed. The controller uses the bare-arm model during identification and approaches each pose from both directions. Compare the result with the measured tool mass and mounting direction. Rejected fits remain available for inspection.
+- **TCP calibration.** Approach one fixed point with four different wrist orientations. Tap a row to record the pose. You can choose up to nine poses, retake individual points and check the result at an independent pose. **TCP axes** lets you keep the flange orientation or teach +Z and optionally +X.
+- **Save and use.** Apply a profile while the arm is stationary in IDLE hold or disabled. The change takes effect in RAM. All drives must be disabled for pending changes to reach flash. Wait for the pending message to clear before removing controller power.
+
+In **3D View**, select a saved tool to preview its TCP axes and center of mass. Previewing a tool leaves the active profile unchanged.
+
+With [SDK 0.2.3](../software/sdk.md), call `Tool.read_active()` to check which profile is applied. Use the SDK to edit, save or switch tools. Payload identification and TCP calibration run on the touchscreen.
 
 ## Panel keys and status LED
 

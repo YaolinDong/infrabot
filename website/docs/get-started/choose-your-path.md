@@ -11,8 +11,10 @@ title: Choose your path
 | Build the controller | [Controller board](../hardware/controller-board.md), including the printed enclosure | Core module, panel, PCB assembly; a 3D printer for the enclosure |
 | Learn how the controller behaves | [Control modes](../firmware/control-modes.md) and [Safety](../safety.md) | None |
 | Build and flash the firmware | [infrabot-firmware](https://github.com/YaolinDong/infrabot-firmware) · [build](https://github.com/YaolinDong/infrabot-firmware/blob/main/docs/build.md) · [flashing](https://github.com/YaolinDong/infrabot-firmware/blob/main/docs/flashing.md) | Controller board; CMSIS-DAP probe for the first installation |
-| Program the arm | [SDK](../software/sdk.md) · [infrabot-sdk](https://github.com/YaolinDong/infrabot-sdk) | Assembled arm and controller |
+| Install the Python package and check flange kinematics | [Offline SDK check](../software/sdk.md) · [PyPI](https://pypi.org/project/infrabot-sdk/0.2.3/) | No arm required |
+| Calibrate or switch tools | [Touchscreen calibration](../firmware/touchscreen.md) · [SDK tool guide](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.md) | Assembled arm, tool and controller |
+| Program the arm | [SDK](../software/sdk.md) · [SDK guides](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/README.md) | Assembled arm and controller |
 
 :::info Firmware packages
-Signed firmware packages are attached to the firmware releases, and the SDK's `flash-net` and `flash-swd` can download them with `--download`. A new board is still provisioned over SWD first, as described in the firmware repository.
+Before [updating an A/B controller](../firmware/updates.md), run `./flash-net --prepare --download v0.3.1` from the SDK checkout to download and verify the package without contacting the board. A new board needs initial provisioning over SWD.
 :::
