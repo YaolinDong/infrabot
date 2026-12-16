@@ -13,7 +13,7 @@ title: Roadmap
 | [Firmware 0.3.1](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1) with tool profiles, payload identification, TCP calibration and mode entry checks | Published |
 | [SDK 0.2.3](software/sdk.md) with C++ packages, [Python wheels](https://pypi.org/project/infrabot-sdk/0.2.3/), tool management and bilingual guides | Published |
 | Signed firmware release packages and version tags | Published |
-| ROS 2 driver, MoveIt 2 planning and Gazebo Harmonic simulation (`infrabot-ros2` 0.2.0) | Published |
+| [ROS 2 driver 0.2.1](software/ros2.md) with tool profiles, MoveIt 2 planning and Gazebo Harmonic simulation | Published |
 | Isaac Sim integration (`infrabot-sim` 0.1.0) | Published |
 | LeRobot plugin (`lerobot-robot-infrabot`) | Planned |
 | Arm assembly guide | Planned |

@@ -85,7 +85,7 @@ The 5-inch panel keeps its English, tab-based layout.
 
 On [firmware 0.3.1](updates.md), open **Settings → Tools** on the 4.3-inch panel or **SETTINGS** on the 5-inch panel. Check the active name before calibrating. Choose **+ New tool** to create a profile, or open **Tool library** to edit a saved one. The controller stores up to eight named tools alongside the bare flange.
 
-:::caution Automatic motion
+:::caution[Automatic motion]
 **Start identification** moves the arm through neutral and ten pairs of poses, then back through neutral to joint zero. Check the entire path, including clearance for the tool and cables in the folded pose. The firmware does not check for collisions. STOP cancels the remaining moves, including the return to zero.
 :::
 

@@ -13,7 +13,7 @@ title: 路线图
 | [固件 0.3.1](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1)，支持工具库、负载辨识、TCP 标定与模式切换校验 | 已发布 |
 | [SDK 0.2.3](software/sdk.md)，包含 C++ 发布包、[Python 包](https://pypi.org/project/infrabot-sdk/0.2.3/)、工具管理和中英文文档 | 已发布 |
 | 签名固件发布包和版本标签 | 已发布 |
-| ROS 2 驱动、MoveIt 2 规划和 Gazebo Harmonic 仿真（`infrabot-ros2` 0.2.0） | 已发布 |
+| [ROS 2 驱动 0.2.1](software/ros2.md)，支持工具档案、MoveIt 2 规划和 Gazebo Harmonic 仿真 | 已发布 |
 | Isaac Sim 仿真（`infrabot-sim` 0.1.0） | 已发布 |
 | LeRobot 插件（`lerobot-robot-infrabot`） | 计划中 |
 | 机械臂装配说明 | 计划中 |

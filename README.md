@@ -115,7 +115,7 @@ The expected flange position at zero joint angles is `[53.0, 0.253, 220.675]` mm
 | Calibrate or switch tools | [Touchscreen calibration](https://yaolindong.github.io/infrabot/docs/firmware/touchscreen) · [SDK tool management](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.md) |
 | Update an existing A/B controller | [Signed firmware](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1) · [Update guide](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/firmware-update.md) |
 | Program the arm in C++ or Python | [SDK guides](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/README.md) · [C++ API](https://yaolindong.github.io/infrabot-sdk/en/0.2.3/cpp/) · [Python API](https://yaolindong.github.io/infrabot-sdk/en/0.2.3/python/) · [Examples](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/examples.md) |
-| Drive the arm from ROS 2 | [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) |
+| Drive the arm from ROS 2 | [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) · [Plan with a tool in MoveIt 2](https://yaolindong.github.io/infrabot/docs/software/ros2) |
 | Check which versions work together | [VERSIONS.md](VERSIONS.md) |
 | Operate the arm safely | [SAFETY.md](SAFETY.md) |
 
@@ -130,7 +130,7 @@ The expected flange position at zero joint angles is `[53.0, 0.253, 220.675]` mm
 | [infrabot-pcb-4p3](https://github.com/YaolinDong/infrabot-pcb-4p3) | Four-layer carrier board for the STM32H743 core module and 4.3-inch panel: EasyEDA project, schematics, Gerbers, BOM and CPL. | Available | R8 | CERN-OHL-P-2.0 · MIT · CC-BY-4.0 |
 | [infrabot-firmware](https://github.com/YaolinDong/infrabot-firmware) | STM32H743 firmware with 1 kHz joint control, gravity compensation, impedance and admittance, touchscreen tool calibration, TCP checks and signed A/B updates. | Available | 0.3.1 | Apache-2.0 |
 | [infrabot-sdk](https://github.com/YaolinDong/infrabot-sdk) | Linux C++17 and Python SDK for Ethernet control, tool management, a Qt control GUI and firmware updates. Python wheels on PyPI. | Available | 0.2.3 | Apache-2.0 |
-| [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy driver for J1–J7 with a 1 kHz controller manager, joint trajectory control, mock hardware, MoveIt 2 planning and Gazebo Harmonic simulation. | Available | 0.2.0 | Apache-2.0 |
+| [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy driver for J1–J7 with a 1 kHz controller manager, joint trajectory control, mock hardware, MoveIt 2 planning at the flange or tool TCP, and Gazebo Harmonic simulation. | Available | 0.2.1 | Apache-2.0 |
 | [infrabot-sim](https://github.com/YaolinDong/infrabot-sim) | Isaac Sim integration for the H7C arm using the description model and ROS 2 controllers. | Available | 0.1.0 | Apache-2.0 |
 | `lerobot-robot-infrabot` | LeRobot robot plugin for teleoperation, recording and policy deployment. | Planned | — | — |
 <!-- repos:end -->

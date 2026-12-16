@@ -115,7 +115,7 @@ python -c "from infrabot import Robot; print([round(x * 1000, 3) for x in Robot.
 | 标定或切换工具 | [触摸屏标定](https://yaolindong.github.io/infrabot/zh-Hans/docs/firmware/touchscreen) · [SDK 工具管理](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.zh-CN.md) |
 | 升级已安装 A/B 引导程序的控制板 | [签名固件](https://github.com/YaolinDong/infrabot-firmware/releases/tag/v0.3.1) · [中文升级指南](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/firmware-update.zh-CN.md) |
 | 用 C++ 或 Python 控制机械臂 | [SDK 中文指南](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/README.zh-CN.md) · [C++ API](https://yaolindong.github.io/infrabot-sdk/zh/0.2.3/cpp/) · [Python API](https://yaolindong.github.io/infrabot-sdk/zh/0.2.3/python/) · [示例说明](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/examples.zh-CN.md) |
-| 用 ROS 2 控制机械臂 | [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) |
+| 用 ROS 2 控制机械臂 | [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) · [在 MoveIt 2 中使用工具 TCP 规划](https://yaolindong.github.io/infrabot/zh-Hans/docs/software/ros2) |
 | 查看哪些版本可以一起使用 | [VERSIONS.md](VERSIONS.md#版本兼容) |
 | 安全地操作机械臂 | [SAFETY.md](SAFETY.md) |
 
@@ -130,7 +130,7 @@ python -c "from infrabot import Robot; print([round(x * 1000, 3) for x in Robot.
 | [infrabot-pcb-4p3](https://github.com/YaolinDong/infrabot-pcb-4p3) | STM32H743 核心板和 4.3 寸屏的四层底板：嘉立创 EDA 工程、原理图、Gerber、BOM 和坐标文件。 | 已发布 | R8 | CERN-OHL-P-2.0 · MIT · CC-BY-4.0 |
 | [infrabot-firmware](https://github.com/YaolinDong/infrabot-firmware) | STM32H743 固件，支持 1 kHz 关节控制、重力补偿、阻抗与导纳、触摸屏工具标定、TCP 校验和签名 A/B 升级。 | 已发布 | 0.3.1 | Apache-2.0 |
 | [infrabot-sdk](https://github.com/YaolinDong/infrabot-sdk) | 基于以太网的 Linux C++17 和 Python SDK，提供工具管理、Qt 控制界面和固件升级工具。可从 PyPI 安装 Python 包。 | 已发布 | 0.2.3 | Apache-2.0 |
-| [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy 七轴驱动，提供 1 kHz 控制器管理器、关节轨迹控制、mock 硬件、MoveIt 2 规划和 Gazebo Harmonic 仿真。 | 已发布 | 0.2.0 | Apache-2.0 |
+| [infrabot-ros2](https://github.com/YaolinDong/infrabot-ros2) | ROS 2 Jazzy 七轴驱动，提供 1 kHz 控制器管理器、关节轨迹控制、模拟硬件和 Gazebo Harmonic 仿真。MoveIt 2 可按法兰或工具 TCP 规划。 | 已发布 | 0.2.1 | Apache-2.0 |
 | [infrabot-sim](https://github.com/YaolinDong/infrabot-sim) | H7C 机械臂的 Isaac Sim 仿真，复用描述包模型和 ROS 2 控制器配置。 | 已发布 | 0.1.0 | Apache-2.0 |
 | `lerobot-robot-infrabot` | LeRobot 机器人插件，用于遥操作、数据采集和策略部署。 | 计划中 | — | — |
 <!-- repos:end -->

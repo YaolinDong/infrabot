@@ -17,11 +17,13 @@ title: Compatibility
 
 Identify the payload and calibrate the TCP on the controller. Use the [SDK tool guide](https://github.com/YaolinDong/infrabot-sdk/blob/v0.2.3/docs/tools.md) to read, edit and switch saved profiles. After a successful mode switch, use `cartesian_hold()` for the initial target.
 
-:::warning Cartesian tool frames
+:::warning[Cartesian tool frames]
 Avoid PC Cartesian control with firmware 0.3.0 and SDK 0.2.1. The SDK computes the initial target at the flange. If the configured TCP has a translation or rotation, entering the mode can cause unintended motion. Update both components before using a custom TCP.
 :::
 
 ## Offline verification
+
+[infrabot-ros2 v0.2.1](https://github.com/YaolinDong/infrabot-ros2/releases/tag/v0.2.1) pins C++ SDK v0.2.3 and robot description v0.1.1. MoveIt plans to `Link_flange` by default or `tool_tcp` when you supply a tool profile. Reading the active tool from the controller requires protocol 1.2 with `INFRABOT_CAP_TOOL`, available in firmware v0.3.1. Offline checks covered mock hardware, TCP goal planning, the SDK loopback controller and headless Gazebo.
 
 | Date | Firmware | SDK | Protocol | Description | Checks |
 |---|---|---|---|---|---|

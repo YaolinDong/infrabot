@@ -7,7 +7,7 @@ title: Safety
 
 InfraBot is a research arm. It is not a certified industrial or collaborative robot. Assess the risks of your own setup before you use it.
 
-:::danger Hardware emergency stop
+:::danger[Hardware emergency stop]
 The touchscreen STOP, the panel keys, an SDK `stop()` and the controller's software timeouts **do not remove drive power**, and they cannot stop a failed drive. Wire an independent emergency stop that disconnects motor power.
 :::
 

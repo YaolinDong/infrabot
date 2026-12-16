@@ -21,6 +21,8 @@ Identify the payload and calibrate the TCP on the controller. Use the [SDK tool 
 
 ## Offline verification
 
+[infrabot-ros2 v0.2.1](https://github.com/YaolinDong/infrabot-ros2/releases/tag/v0.2.1) pins C++ SDK v0.2.3 and robot description v0.1.1. MoveIt plans to `Link_flange` by default or `tool_tcp` when you supply a tool profile. Reading the active tool from the controller requires protocol 1.2 with `INFRABOT_CAP_TOOL`, available in firmware v0.3.1. Offline checks covered mock hardware, TCP goal planning, the SDK loopback controller and headless Gazebo.
+
 | Date | Firmware | SDK | Protocol | Description | Checks |
 |---|---|---|---|---|---|
 | 2026-12-16 | 0.3.1 | 0.2.3 | 1.2 | 0.1.1 | Signed IFW verification and 19 host tests, including protocol, tool library and TCP checks |
@@ -74,6 +76,8 @@ InfraBot 的各个仓库独立发布版本。控制器和 SDK 共用一套通信
 > 请避免用固件 0.3.0 和 SDK 0.2.1 的组合进行 PC 笛卡尔控制。该版 SDK 按法兰计算初始目标。如果 TCP 有平移或旋转偏移，进入模式时可能发生意外运动。使用自定义 TCP 前请同时升级固件和 SDK。
 
 ### 离线验证
+
+[infrabot-ros2 v0.2.1](https://github.com/YaolinDong/infrabot-ros2/releases/tag/v0.2.1) 固定使用 C++ SDK v0.2.3 和机器人描述包 v0.1.1。MoveIt 默认以 `Link_flange` 为规划末端，指定工具档案后改用 `tool_tcp`。读取控制板上的生效工具需要协议 1.2 和 `INFRABOT_CAP_TOOL` 能力位，固件 v0.3.1 已支持。离线验证覆盖模拟硬件、TCP 目标规划、SDK 回环读取和无界面 Gazebo 仿真。
 
 | 日期 | 固件 | SDK | 协议 | 描述包 | 检查范围 |
 |---|---|---|---|---|---|

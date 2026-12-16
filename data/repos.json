@@ -52,10 +52,10 @@
     {
       "name": "infrabot-ros2",
       "status": "available",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "license": "Apache-2.0",
-      "en": "ROS 2 Jazzy driver for J1–J7 with a 1 kHz controller manager, joint trajectory control, mock hardware, MoveIt 2 planning and Gazebo Harmonic simulation.",
-      "zh": "ROS 2 Jazzy 七轴驱动，提供 1 kHz 控制器管理器、关节轨迹控制、mock 硬件、MoveIt 2 规划和 Gazebo Harmonic 仿真。"
+      "en": "ROS 2 Jazzy driver for J1–J7 with a 1 kHz controller manager, joint trajectory control, mock hardware, MoveIt 2 planning at the flange or tool TCP, and Gazebo Harmonic simulation.",
+      "zh": "ROS 2 Jazzy 七轴驱动，提供 1 kHz 控制器管理器、关节轨迹控制、模拟硬件和 Gazebo Harmonic 仿真。MoveIt 2 可按法兰或工具 TCP 规划。"
     },
     {
       "name": "infrabot-sim",
